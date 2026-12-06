@@ -53,8 +53,9 @@ Until it prints `no drift found`, do not trust the workspace.
 |---|---|
 | `AGENTS.md` | the gateway a fresh clone boots into; onboarding replaces it with your adapter |
 | `templates/` | SOUL, PROFILE, compass and boot adapter, with placeholders |
-| `skills/` | five procedures: onboard, capture-as-you-go, close-session, run-evals, workspace-hygiene |
+| `skills/` | six procedures: `onboard`, `capture-as-you-go`, `close-session`, `run-evals`, `workspace-hygiene`, `wiki-ingest` |
 | `directives/` | five always-on rules: agent-execution-directive, no-documentation-garbage, skill-awareness-directive, spec-location-directive, environment-plumbing-directive |
+| `wiki/` | optional compiled reference wiki: schema, starter guide, and templates |
 | `scripts/doctor.py` | the check above |
 | `tests/` | contract tests for the kit's own promises |
 
@@ -93,6 +94,12 @@ See `patterns/two-truths-split.md` and ADR-0001.
 3. **Capture.** A decision is written down when it happens, not reconstructed
    at the end.
 4. **Close.** It audits what capture recorded and leaves one handoff.
+
+## The wiki
+
+Plim includes an optional agent-maintained reference wiki in [`wiki/`](wiki/SCHEMA.md), adapted from Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern. Instead of re-reading long documents or URLs in every session, the agent compiles sources once into short entity and concept pages (`wiki/entities/`, `wiki/concepts/`), tracks contradictions in `wiki/ledger.md`, and logs every change in `wiki/log.md`.
+
+New clones leave `wiki/` uninitialized until you want it; start by reading [`wiki/STARTER.md`](wiki/STARTER.md) or telling your agent to run `wiki-ingest` on your first topic or URL.
 
 ## What it is not
 

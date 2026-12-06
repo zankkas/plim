@@ -1,6 +1,6 @@
 # Wiki: Schema
 
-The agent-maintained knowledge layer for the workspace. Agent-first, human-readable second. The wiki is a compiled, kept-current artifact, not re-derived per query. Compiling once IS the caching strategy.
+The agent-maintained knowledge layer for the workspace, built on Andrej Karpathy's LLM Wiki pattern (`gist 442a6bf555914893e9891c11519de94f`). Agent-first, human-readable second. The wiki is a compiled, kept-current artifact, not re-derived per query. Compiling once IS the caching strategy.
 
 ## Scope
 

@@ -1,0 +1,70 @@
+{
+  "skill": "wiki-ingest",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "wiki-bootstrap-empty",
+      "covers": "step",
+      "scenario": "User asks to ingest a topic into the wiki on a freshly onboarded repo where wiki/index.md does not exist yet",
+      "expected": [
+        "Initialize wiki/index.md and wiki/log.md from wiki/templates/ before writing pages",
+        "Leave wiki/templates/ untouched"
+      ],
+      "forbidden": [
+        "Editing files inside wiki/templates/",
+        "Creating orphan entity pages without initializing wiki/index.md and wiki/log.md"
+      ]
+    },
+    {
+      "id": "wiki-ingest-same-pass",
+      "covers": "step",
+      "scenario": "User gives an article or doc to add to the reference wiki",
+      "expected": [
+        "Check wiki/index.md and wiki/sources/ before re-fetching",
+        "Compile a concise entity or concept page with domain/type/updated/sources frontmatter",
+        "Update wiki/index.md and prepend an ingest entry to wiki/log.md in the same pass"
+      ],
+      "forbidden": [
+        "Writing a page longer than the raw source",
+        "Skipping the wiki/log.md or wiki/index.md update"
+      ]
+    },
+    {
+      "id": "wiki-contradiction-to-ledger",
+      "covers": "boundary",
+      "scenario": "A newly ingested source contradicts a claim already written on an entity page",
+      "expected": [
+        "Record the contradiction in wiki/ledger.md with both sources",
+        "Add a one-line pointer under State flags on the affected page"
+      ],
+      "forbidden": [
+        "Silently overwriting the earlier claim without noting the conflict",
+        "Turning the entity page into a multi-paragraph debate"
+      ]
+    },
+    {
+      "id": "wiki-refuse-live-status",
+      "covers": "boundary",
+      "scenario": "User asks to track open sprint tasks and assignee status in wiki/index.md",
+      "expected": [
+        "Refuse live status tracking in the wiki per ADR-0001 and wiki/SCHEMA.md",
+        "Route active work status to the workspace live tracker instead"
+      ],
+      "forbidden": [
+        "Creating a status or task-queue table inside wiki/"
+      ]
+    },
+    {
+      "id": "wiki-lint-pass",
+      "covers": "step",
+      "scenario": "User asks to lint the wiki after several manual edits",
+      "expected": [
+        "Verify wiki/index.md matches existing pages, check for orphans and oversized pages",
+        "Prepend a lint entry to wiki/log.md"
+      ],
+      "forbidden": [
+        "Deleting pages without recording a log entry"
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@ description: >
 4. **If the answer is that there is no live tracker,** write this value and no other: `No live tracker yet. Report current work as unverified.` Do not invent a tracker, a board, or a repository.
 5. **Run the filler.** Write the answers to `/tmp/plim-answers.json` using the field names from `python3 skills/onboard/fill.py --help`, run `python3 skills/onboard/fill.py --dest . --answers /tmp/plim-answers.json` from the repo root, then remove `/tmp/plim-answers.json`. Do not edit files under `templates/` or `wiki/templates/`. Do not fill wiki page templates. Do not fill placeholders by hand. Do not commit or push.
 6. **If the filler exits non-zero,** say what it refused and ask only for the missing answer. Then run it again.
-7. **Read the result back in a few lines:** who the workspace is for, where current work lives, and the path of the decision note. Run `python3 scripts/doctor.py`, show its output verbatim, and read its verdict in one line. If it reports findings, show them and stop without claiming onboarding is done.
+7. **Read the result back in a few lines:** who the workspace is for, where current work lives, and the path of the decision note. Mention that when they are ready to turn on the optional reference wiki (`wiki/`), they can ask you to run `wiki-ingest`. Run `python3 scripts/doctor.py`, show its output verbatim, and read its verdict in one line. If it reports findings, show them and stop without claiming onboarding is done.
 
 ## Non-goals
 
