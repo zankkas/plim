@@ -2,6 +2,11 @@
 
 *Governance for agent workspaces.*
 
+[![Use this template](https://img.shields.io/badge/Use%20this%20template-GitHub-238636?style=flat-square&logo=github)](https://github.com/zankkas/plim/generate)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20%7C%20Cursor%20%7C%20Codex-black?style=flat-square&logo=anthropic)](https://github.com/zankkas/plim#start)
+[![Contract Tests](https://github.com/zankkas/plim/actions/workflows/contract-tests.yml/badge.svg)](https://github.com/zankkas/plim/actions/workflows/contract-tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+
 Plim is a small kit of files that gives an AI agent written rules, memory, and
 one source of truth for status, so sessions start with shared habits instead of
 improvised ones. It was extracted from a workspace that has run daily across
