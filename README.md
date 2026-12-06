@@ -30,9 +30,19 @@ Paste this link into your agent:
 It clones the kit, runs the setup interview, and finishes by running the
 doctor. Nothing else to read first.
 
-Or do it yourself: clone the repo, open your agent in that folder, and say
-**"plim, setup workspace"**. Either way, the doctor decides whether the result
-is sound:
+Other easy ways to start:
+
+- **[Create your workspace from this template](https://github.com/zankkas/plim/generate)**
+  (or click **Use this template** on GitHub / run `gh repo create my-workspace --template zankkas/plim --clone`)
+  and tell your agent **"plim, setup workspace"**.
+- **Install the skills** into your existing agent setup:
+
+  ```sh
+  npx skills add zankkas/plim
+  ```
+
+Or clone the repo manually and say **"plim, setup workspace"**. Either way, the
+doctor decides whether the result is sound:
 
 ```console
 $ python3 scripts/doctor.py
