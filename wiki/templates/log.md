@@ -5,7 +5,7 @@ updated: {{YYYY-MM-DD}}
 sources: []
 ---
 
-# {{DOMAIN}} Wiki — Log
+# {{DOMAIN}} Wiki: Log
 
 Append-only. Newest entries first. One entry per wiki operation.
 

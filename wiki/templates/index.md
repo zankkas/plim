@@ -5,7 +5,7 @@ updated: {{YYYY-MM-DD}}
 sources: []
 ---
 
-# {{DOMAIN}} Wiki — Index
+# {{DOMAIN}} Wiki: Index
 
 > Always-loaded catalog of the agent-maintained wiki. Query work starts here, then drills into pages. Never re-fetch sources already ingested.
 

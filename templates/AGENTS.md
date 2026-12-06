@@ -9,7 +9,7 @@ This workspace is governed by `.agents/SOUL.md`, `.agents/PROFILE.md`, and `.age
 
 1. Read `.agents/SOUL.md` and `.agents/PROFILE.md`.
 2. Read `.agents/compass.md` for orientation. Then query the live status source ({{LIVE_TRACKER}}) for current work.
-3. Skim the newest entry in `.agents/session-notes/{{DEFAULT_DOMAIN}}.md`.
+3. Skim the newest entry in `.agents/session-notes/{{DEFAULT_DOMAIN}}.md`. For reference questions, check `wiki/index.md` before re-reading raw docs.
 4. Render a concise 5-8 line brief: decisions needed, ready work, active or blocked work, and any unverified or stale state.
 5. If the live source cannot be queried, say that current state is unverified. Do not reconstruct current state from local files or memory.
 

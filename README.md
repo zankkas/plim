@@ -3,10 +3,10 @@
 *Governance for agent workspaces.*
 
 Plim is a small kit of files that gives an AI agent written rules, memory, and
-one source of truth for status — so no session starts by inventing its own
-habits. It was extracted from a workspace that has run daily across several
-projects. The artifacts are generic: copy them, fill the placeholders, adapt
-them to your agent and your projects.
+one source of truth for status, so sessions start with shared habits instead of
+improvised ones. It was extracted from a workspace that has run daily across
+several projects. The artifacts are generic: copy them, fill the placeholders,
+and adapt them to your agent and your projects.
 
 ## The problem
 
@@ -55,7 +55,7 @@ Until it prints `no drift found`, do not trust the workspace.
 | `templates/` | SOUL, PROFILE, compass and boot adapter, with placeholders |
 | `skills/` | six procedures: `onboard`, `capture-as-you-go`, `close-session`, `run-evals`, `workspace-hygiene`, `wiki-ingest` |
 | `directives/` | five always-on rules: agent-execution-directive, no-documentation-garbage, skill-awareness-directive, spec-location-directive, environment-plumbing-directive |
-| `wiki/` | optional compiled reference wiki: schema, starter guide, and templates |
+| `wiki/` | built-in reference wiki: schema, starter guide, and page templates |
 | `scripts/doctor.py` | the check above |
 | `tests/` | contract tests for the kit's own promises |
 
@@ -63,9 +63,9 @@ Until it prints `no drift found`, do not trust the workspace.
 
 The claims are checkable, and that is the whole design:
 
-- **The doctor checks five things** — skill shape, description budget, eval
-  cases, relative links, and status mirrors — and exits non-zero on drift.
-  It does not check ADRs, session notes, the wiki, or your judgment. It checks
+- **The doctor checks five things** (skill shape, description budget, eval
+  cases, relative links, and status mirrors) and exits non-zero on drift.
+  It does not check ADRs, session notes, the wiki, or your judgment; it checks
   the layer it was written for.
 - **Evals gate every skill.** A skill edit without a recorded eval pass does not
   ship (ADR-0003).
@@ -78,7 +78,7 @@ The claims are checkable, and that is the whole design:
 Live status and written knowledge never merge. The tracker (issues, board,
 whatever live system you use) owns what is active now. The files own
 orientation, knowledge, and decisions. When the tracker is unreachable, report
-state as **unverified** — never reconstruct it from memory or a local copy. A
+state as **unverified**, and never reconstruct it from memory or a local copy. A
 static copy of status becomes a second, lying authority within days.
 
 A conversation is not the record either. A decision that exists only in a chat
@@ -97,9 +97,17 @@ See `patterns/two-truths-split.md` and ADR-0001.
 
 ## The wiki
 
-Plim includes an optional agent-maintained reference wiki in [`wiki/`](wiki/SCHEMA.md), adapted from Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern. Instead of re-reading long documents or URLs in every session, the agent compiles sources once into short entity and concept pages (`wiki/entities/`, `wiki/concepts/`), tracks contradictions in `wiki/ledger.md`, and logs every change in `wiki/log.md`.
+Plim ships a built-in reference wiki in [`wiki/`](wiki/SCHEMA.md), adapted from
+Andrej Karpathy's
+[LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+pattern. Instead of re-reading long documents or URLs in every session, the
+agent compiles each source once into short entity and concept pages
+(`wiki/entities/`, `wiki/concepts/`), tracks contradictions in `wiki/ledger.md`,
+and logs every change in `wiki/log.md`.
 
-New clones leave `wiki/` uninitialized until you want it; start by reading [`wiki/STARTER.md`](wiki/STARTER.md) or telling your agent to run `wiki-ingest` on your first topic or URL.
+Onboarding initializes `wiki/index.md`, `wiki/log.md`, and `wiki/ledger.md`
+automatically; use `wiki-ingest` whenever you want the agent to ingest a topic,
+doc, or URL (see [`wiki/STARTER.md`](wiki/STARTER.md)).
 
 ## What it is not
 

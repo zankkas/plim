@@ -39,7 +39,7 @@ This is a static orientation guide, not a work tracker. It must not duplicate cu
 | `.agents/skills/` | Workspace-specific procedures; read the relevant file before use |
 | `{{SPECS_DIR}}/{project}/` | Active design and implementation specs |
 | `{{STRATEGY_DIR}}/` | Stateless project direction, not progress tracking |
-| `wiki/` | Optional agent-maintained reference knowledge (bootstrap `wiki/index.md` from `wiki/templates/index.md` when ready) |
+| `wiki/` | Agent-maintained reference wiki (`wiki/index.md`, `wiki/log.md`, `wiki/ledger.md`) |
 
 <!-- Adapt this table to your own workspace. Delete rows you do not have. Add rows for your own layers. -->
 
@@ -48,7 +48,7 @@ This is a static orientation guide, not a work tracker. It must not duplicate cu
 - The live tracker is the only source of current status. Keep issue state distinct from project status.
 - Keep strategy (why and where) separate from operational status (what is active now).
 - Record durable decisions in `.agents/session-notes/{domain}.md` at natural milestones, newest first.
-- For reference questions, query `wiki/` starting from `wiki/index.md` (when initialized) before re-reading raw documents.
+- For reference questions, query `wiki/` starting from `wiki/index.md` before re-reading raw documents.
 - Route specialist judgment through your judgment layer if one exists (see SOUL §7). Vision and priority questions go to the human directly.
 - Do not expose `.agents/` private context or private paths in public-facing output.
 

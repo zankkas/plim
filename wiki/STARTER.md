@@ -4,10 +4,10 @@ The wiki is the reference layer: the shortest accurate version of what the works
 
 ## Bootstrap, in order
 
-1. **Create `wiki/index.md`**, **`wiki/log.md`**, and (when needed) **`wiki/ledger.md`** from `wiki/templates/`. Start with an empty catalog: one line per page, what it holds, nothing more. The index is always loaded at boot for reference questions, so it stays a list, never a summary. Or ask your agent to run [`wiki-ingest`](../skills/wiki-ingest/SKILL.md), which handles bootstrap, ingest, and linting for you.
+1. **Initialized during onboarding.** Running `onboard` (`skills/onboard/fill.py`) automatically creates `wiki/index.md`, `wiki/log.md`, `wiki/ledger.md`, and the `wiki/sources/`, `wiki/entities/`, and `wiki/concepts/` folders from `wiki/templates/`. If setting up by hand, copy those three files from `wiki/templates/` yourself or ask your agent to run [`wiki-ingest`](../skills/wiki-ingest/SKILL.md).
 2. **Create `wiki/log.md`** from `wiki/templates/log.md`. Append-only. One entry per wiki operation, newest first. The log is the wiki's own session note: what changed, when, and why.
 3. **Write your first page** when the first durable fact appears. Do not seed pages from imagination. A wiki that starts empty and grows from real ingests stays true; a wiki that starts decorated starts lying.
-4. **Wire it into boot.** The boot adapter and the SOUL file gain one line: for reference questions, read `wiki/index.md` first, then the page. Never re-fetch what the wiki already holds.
+4. **Wired into boot.** The boot adapter and `compass.md` already point sessions at `wiki/index.md` for reference questions so agents check compiled knowledge before re-fetching sources.
 5. **Schedule the lint.** The schema's lint operation runs on a pass cadence: verify pages still match reality, prune what rotted, tombstone what graduated elsewhere.
 
 ## What makes it work

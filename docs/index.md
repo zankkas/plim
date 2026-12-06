@@ -7,17 +7,17 @@ reader who wants to know why a rule exists before following it.
 |---|---|
 | [Architecture](architecture.md) | What are the layers, and what does the agent load when? |
 | [Boot protocol](boot-protocol.md) | How does an agent get from a clone to a working session? |
-| [Design](design.md) | Who decides what — human, agent, judgment layer? |
+| [Design](design.md) | Who decides what: human, agent, judgment layer? |
 | [Decisions](../decisions/) | Why was each rule chosen? Four ADRs. |
 | [Patterns](../patterns/) | How do the recurring procedures work in practice? |
 | [Wiki schema](../wiki/SCHEMA.md) | What does durable reference knowledge look like? |
 
 ## Decisions
 
-- [ADR-0001](../decisions/ADR-0001-live-status-and-static-knowledge-never-merge.md) — live status and static knowledge never merge.
-- [ADR-0002](../decisions/ADR-0002-capture-at-the-moment-of-decision.md) — capture at the moment of decision; the close audits.
-- [ADR-0003](../decisions/ADR-0003-evals-are-the-regression-gate.md) — evals are the regression gate for skills.
-- [ADR-0004](../decisions/ADR-0004-gateway-is-shipped-and-onboarding-consumes-it.md) — the gateway is shipped, and onboarding consumes it.
+- [ADR-0001](../decisions/ADR-0001-live-status-and-static-knowledge-never-merge.md): live status and static knowledge never merge.
+- [ADR-0002](../decisions/ADR-0002-capture-at-the-moment-of-decision.md): capture at the moment of decision; the close audits.
+- [ADR-0003](../decisions/ADR-0003-evals-are-the-regression-gate.md): evals are the regression gate for skills.
+- [ADR-0004](../decisions/ADR-0004-gateway-is-shipped-and-onboarding-consumes-it.md): the gateway is shipped, and onboarding consumes it.
 
 ## Patterns
 
@@ -27,7 +27,7 @@ reader who wants to know why a rule exists before following it.
 - [GitHub as the workspace](../patterns/github-as-the-workspace.md): using the repo as knowledge layer and governance layer, not just code hosting.
 - [Multi-intelligence review](../patterns/multi-intelligence-review.md): checkpoint sweeps and parallel panels, to close gaps the primary conversation cannot see.
 - [The agent definition stack](../patterns/agent-definition-stack.md): how the kit instantiates agents, from character to schedule.
-- [The clone ritual](../patterns/the-clone-ritual.md): gateway, pointer, and trigger phrase — how any repo becomes clone-it-and-tell-your-agent.
+- [The clone ritual](../patterns/the-clone-ritual.md): gateway, pointer, and trigger phrase for clone-it-and-tell-your-agent repos.
 
 ## Directives
 

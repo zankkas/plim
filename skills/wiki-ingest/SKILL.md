@@ -27,7 +27,7 @@ Read [`wiki/SCHEMA.md`](../../wiki/SCHEMA.md) before writing pages.
 2. **Preserve the raw source:** place immutable source extracts, clipped notes, or primary citations in `wiki/sources/<domain>/<slug>.md` with a `source:` frontmatter URL or file path (or point `sources:` directly at existing repo docs instead of duplicating them).
 3. **Compile, do not dump:** create or update lowercase-hyphen pages in `wiki/entities/<slug>.md` or `wiki/concepts/<slug>.md` using `wiki/templates/entity-page.md` or `wiki/templates/concept-page.md`. Every page MUST carry YAML frontmatter (`domain`, `type`, `updated`, `sources`) and be **shorter than the raw source it replaces**.
 4. **Flag contradictions:** if the new source conflicts with an existing page, record the dispute in `wiki/ledger.md` and add a one-line pointer under `## State flags` on the affected pages instead of silently overwriting.
-5. **Update `index.md` and `log.md` in the same pass:** add or update one line per page in `wiki/index.md` (name + what it holds — never prose summaries) and prepend `## [YYYY-MM-DD] ingest | <subject>` to `wiki/log.md`.
+5. **Update `index.md` and `log.md` in the same pass:** add or update one line per page in `wiki/index.md` (name and what it holds, never prose summaries) and prepend `## [YYYY-MM-DD] ingest | <subject>` to `wiki/log.md`.
 
 ### 3. Lint pass (periodic hygiene)
 

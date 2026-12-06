@@ -6,7 +6,7 @@ Accepted (2026-11-01)
 
 ## Context
 
-The target onboarding is one sentence: clone the repo, open your agent in that folder, say "plim, setup workspace". For that ritual to work, an agent booting inside a fresh clone must discover the onboarding procedure through its own boot path — before `.agents/` exists and before any human has edited a file. The kit's boot adapter (`templates/AGENTS.md`) describes an onboarded workspace and cannot serve as the entry point. `README.md` lists the onboard skill, but reading the README is optional behavior of a curious model, not a boot path.
+The target onboarding is one sentence: clone the repo, open your agent in that folder, say "plim, setup workspace". For that ritual to work, an agent booting inside a fresh clone must discover the onboarding procedure through its own boot path before `.agents/` exists and before any human has edited a file. The kit's boot adapter (`templates/AGENTS.md`) describes an onboarded workspace and cannot serve as the entry point. `README.md` lists the onboard skill, but reading the README is optional behavior of a curious model, not a boot path.
 
 ## Decision
 

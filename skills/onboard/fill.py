@@ -73,6 +73,10 @@ def read_template(name: str) -> str:
     return (KIT / "templates" / name).read_text(encoding="utf-8")
 
 
+def read_wiki_template(name: str) -> str:
+    return (KIT / "wiki" / "templates" / name).read_text(encoding="utf-8")
+
+
 def reject_braces(value: str, label: str) -> str:
     if "{{" in value or "}}" in value:
         raise FillError(2, f"{label} contains a placeholder")
@@ -256,6 +260,54 @@ def render_note(answers: dict, when: str) -> str:
     return finish(f"{domain}.md", text)
 
 
+def render_wiki_index(answers: dict, when: str) -> str:
+    domain = answers["default_domain"]
+    text = read_wiki_template("index.md")
+    text = text.replace("{{DOMAIN}}", domain).replace("{{YYYY-MM-DD}}", when)
+    text = text.replace("- {{page-name}}: {{what it holds}}\n", "_No compiled pages yet. Run `wiki-ingest` on your first source._\n")
+    text = text.replace("](../SCHEMA.md)", "](SCHEMA.md)").replace("](../STARTER.md)", "](STARTER.md)")
+    return finish("wiki/index.md", text)
+
+
+def render_wiki_log(answers: dict, when: str) -> str:
+    domain = answers["default_domain"]
+    text = read_wiki_template("log.md")
+    text = text.replace("{{DOMAIN}}", domain).replace("{{YYYY-MM-DD}}", when)
+    sample = (
+        f"```markdown\n"
+        f"## [{when}] {{{{op}}}} | {{{{subject}}}}\n"
+        "- {{what changed, and the why when it is not obvious}}\n"
+        "- {{state after: page count or notable deltas}}\n"
+        "```\n"
+    )
+    text = text.replace(sample, "")
+    text += (
+        f"\n## [{when}] create | initialize wiki\n"
+        f"- Initialized wiki index, log, and ledger for `{domain}` during onboarding.\n"
+        "- State after: 0 pages.\n"
+    )
+    return finish("wiki/log.md", text)
+
+
+def render_wiki_ledger(answers: dict, when: str) -> str:
+    domain = answers["default_domain"]
+    text = read_wiki_template("ledger.md")
+    text = text.replace("{{DOMAIN}}", domain).replace("{{YYYY-MM-DD}}", when)
+    text = text.replace(
+        "- **{{Topic}}:** {{Source A claim}} vs {{Source B claim}}. Sources: {{links}}. Status: open.\n",
+        "_No open contradictions yet._\n",
+    )
+    text = text.replace(
+        f"- **{when} — {{{{Topic}}}}:** {{{{Verified truth and which source wins.}}}}\n",
+        "_No resolved verdicts yet._\n",
+    )
+    text = text.replace(
+        f"- **{when}: {{{{Topic}}}}:** {{{{Verified truth and which source wins.}}}}\n",
+        "_No resolved verdicts yet._\n",
+    )
+    return finish("wiki/ledger.md", text)
+
+
 def finish(label: str, text: str) -> str:
     text = tidy(text)
     if "{{" in text or "}}" in text:
@@ -298,8 +350,21 @@ def fill(dest: Path, answers: dict, when: str, force: bool) -> None:
         ".agents/compass.md": render_compass(answers),
         f".agents/session-notes/{answers['default_domain']}.md": render_note(answers, when),
     }
+    wiki_files = {
+        "wiki/index.md": render_wiki_index(answers, when),
+        "wiki/log.md": render_wiki_log(answers, when),
+        "wiki/ledger.md": render_wiki_ledger(answers, when),
+    }
     for relative, text in files.items():
         write_under(dest, relative, text)
+    for folder in ("wiki/sources", "wiki/entities", "wiki/concepts"):
+        target_dir = (dest / folder).resolve()
+        if not target_dir.is_relative_to(dest.resolve()):
+            raise FillError(2, "refusing to write outside the destination")
+        target_dir.mkdir(parents=True, exist_ok=True)
+    for relative, text in wiki_files.items():
+        if not (dest / relative).exists() or force:
+            write_under(dest, relative, text)
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:

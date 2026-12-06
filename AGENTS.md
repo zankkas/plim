@@ -1,6 +1,6 @@
 # Plim
 
-<!-- plim:gateway — this file is the shipped boot gateway for the un-onboarded clone.
+<!-- plim:gateway: this file is the shipped boot gateway for the un-onboarded clone.
 Onboarding (skills/onboard/fill.py) replaces it with the workspace adapter. -->
 
 *Governance for agent workspaces.*

@@ -1,4 +1,4 @@
-# SETUP — for the agent, not the human
+# SETUP (for the agent, not the human)
 
 You have been handed this file. The human wants a Plim workspace, and they
 should not have to read anything else to get one.

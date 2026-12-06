@@ -106,8 +106,16 @@ class OnboardFiller(unittest.TestCase):
             compass = (dest / ".agents" / "compass.md").read_text(encoding="utf-8")
             adapter = (dest / "AGENTS.md").read_text(encoding="utf-8")
             note = (dest / ".agents" / "session-notes" / "lab.md").read_text(encoding="utf-8")
-            for text in (soul, profile, compass, adapter, note):
+            wiki_index = (dest / "wiki" / "index.md").read_text(encoding="utf-8")
+            wiki_log = (dest / "wiki" / "log.md").read_text(encoding="utf-8")
+            wiki_ledger = (dest / "wiki" / "ledger.md").read_text(encoding="utf-8")
+            for text in (soul, profile, compass, adapter, note, wiki_index, wiki_log, wiki_ledger):
                 self.assertNotIn("{{", text)
+            for subdir in ("sources", "entities", "concepts"):
+                self.assertTrue((dest / "wiki" / subdir).is_dir())
+            self.assertIn("](SCHEMA.md)", wiki_index)
+            self.assertIn("## [2026-10-31] create | initialize wiki", wiki_log)
+            self.assertIn("# lab Wiki: Index", wiki_index)
             self.assertIn("Ada", soul)
             self.assertIn("Builds small tools", profile)
             self.assertIn("GitHub issues in ada/lab", compass)
