@@ -124,5 +124,26 @@ class EvalParityContract(unittest.TestCase):
                 self.assertIn(f"**{case_id}**", md_text, f"{skill.name}: {case_id} missing from cases.md")
 
 
+class DistributionAndAssets(unittest.TestCase):
+    def test_plugin_manifests_parse(self):
+        for rel in (
+            ".claude-plugin/plugin.json",
+            ".claude-plugin/marketplace.json",
+            ".codex-plugin/plugin.json",
+            ".cursor-plugin/plugin.json",
+        ):
+            path = ROOT / rel
+            self.assertTrue(path.is_file(), rel)
+            json.loads(read(path))
+
+    def test_readme_assets_exist(self):
+        for asset in (
+            "assets/plim-mark.svg",
+            "assets/plim-hero-light.png",
+            "assets/plim-hero-dark.png",
+        ):
+            self.assertTrue((ROOT / asset).is_file(), asset)
+
+
 if __name__ == "__main__":
     unittest.main()

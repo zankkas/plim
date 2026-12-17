@@ -1,0 +1,11 @@
+{
+  "name": "plim",
+  "version": "1.0.0",
+  "author": {
+    "name": "zankkas"
+  },
+  "description": "Governance for agent workspaces.",
+  "components": {
+    "skills": "./skills"
+  }
+}

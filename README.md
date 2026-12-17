@@ -1,11 +1,42 @@
-# Plim
+<div align="center">
 
-[![Use this template](https://img.shields.io/badge/Use%20this%20template-GitHub-238636?style=flat-square&logo=github)](https://github.com/zankkas/plim/generate)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20%7C%20Cursor%20%7C%20Codex-black?style=flat-square&logo=anthropic)](https://github.com/zankkas/plim#start)
-[![Contract Tests](https://github.com/zankkas/plim/actions/workflows/contract-tests.yml/badge.svg)](https://github.com/zankkas/plim/actions/workflows/contract-tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+<img src="assets/plim-mark.svg" alt="plim mark" width="68" height="68" />
 
-*Governance for agent workspaces.*
+# plim
+
+**Written rules. Live tracker. One source of truth.**
+
+Governance for agent workspaces.
+No status mirrors. No forgotten decisions. Verified by a doctor.
+
+<p>
+  <a href="https://github.com/zankkas/plim/generate"><img src="https://img.shields.io/badge/Use%20this%20template-GitHub-238636?style=for-the-badge&logo=github" alt="Use this template" /></a>
+  <a href="https://github.com/zankkas/plim/actions/workflows/contract-tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/zankkas/plim/contract-tests.yml?style=for-the-badge&label=Contract%20Tests" alt="Contract Tests" /></a>
+  <a href="https://skills.sh/zankkas/plim"><img src="https://skills.sh/b/zankkas/plim" alt="skills.sh" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52525B?style=for-the-badge" alt="License: MIT" /></a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/doctor-stdlib%20only-0F766E?style=flat-square" alt="stdlib doctor" />
+  <img src="https://img.shields.io/badge/skills-6%20eval--gated-0F766E?style=flat-square" alt="6 eval-gated skills" />
+  <img src="https://img.shields.io/badge/ADRs-5-0F766E?style=flat-square" alt="5 ADRs" />
+  <img src="https://img.shields.io/badge/agents-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20any-27272A?style=flat-square" alt="Works with any agent" />
+</p>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/plim-hero-dark.png" />
+  <img src="assets/plim-hero-light.png" alt="Plim governance model: Live Tracker never merges with Written Memory, 5-step session loop, and stdlib doctor" width="100%" />
+</picture>
+
+<br /><br />
+
+[Start](#start) · [Agent Plugins](#agent-plugins) · [What you get](#what-you-get) · [Why believe it](#why-believe-it) · [The one rule](#the-one-rule) · [Wiki](#the-wiki) · [Capstan](https://github.com/zankkas/capstan)
+
+</div>
+
+---
 
 Plim is a small kit of files that gives an AI agent written rules, memory, and
 one source of truth for status, so sessions start with shared habits instead of
@@ -40,11 +71,28 @@ Other easy ways to start:
 - **[Create your workspace from this template](https://github.com/zankkas/plim/generate)**
   (or click **Use this template** on GitHub / run `gh repo create my-workspace --template zankkas/plim --clone`)
   and tell your agent **"plim, setup workspace"**.
-- **Install the skills** into your existing agent setup:
 
+## Agent Plugins
+
+Install Plim's skills directly into your existing agent setup:
+
+- **Universal (`skills.sh` — Claude Code, Codex, Cursor, Antigravity, OpenCode, Copilot):**
   ```sh
   npx skills add zankkas/plim
   ```
+- **Claude Code (`.claude-plugin`):**
+  ```sh
+  /plugin marketplace add zankkas/plim
+  /plugin install plim@plim
+  ```
+- **OpenAI Codex (`.codex-plugin`):**
+  ```sh
+  codex plugin marketplace add zankkas/plim
+  codex plugin add plim@plim
+  ```
+  Or inside Codex: `$skill-installer https://github.com/zankkas/plim/tree/main/skills`
+- **Cursor (`.cursor-plugin`):**
+  Open the setup prompt directly in Cursor: [https://cursor.com/link/prompt?text=Read%20https%3A%2F%2Fgithub.com%2Fzankkas%2Fplim%2Fblob%2Fmain%2FSETUP.md%20and%20run%20plim%2C%20setup%20workspace](https://cursor.com/link/prompt?text=Read%20https%3A%2F%2Fgithub.com%2Fzankkas%2Fplim%2Fblob%2Fmain%2FSETUP.md%20and%20run%20plim%2C%20setup%20workspace)
 
 Or clone the repo manually and say **"plim, setup workspace"**. Either way, the
 doctor decides whether the result is sound:
