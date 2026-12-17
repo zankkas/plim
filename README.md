@@ -59,22 +59,17 @@ None of these are model problems. They are missing-structure problems.
 
 ## Start
 
-Paste this link into your agent:
+<p>
+  <a href="https://github.com/zankkas/plim/generate"><img src="https://img.shields.io/badge/Use%20this%20template-GitHub-238636?style=for-the-badge&logo=github" alt="Use this template" /></a>
+  <a href="https://cursor.com/link/prompt?text=Read%20https%3A%2F%2Fgithub.com%2Fzankkas%2Fplim%2Fblob%2Fmain%2FSETUP.md%20and%20run%20plim%2C%20setup%20workspace"><img src="https://img.shields.io/badge/Open%20in%20Cursor-2--Click%20Setup-18181B?style=for-the-badge&logo=cursor&logoColor=white" alt="Open in Cursor" /></a>
+  <a href="https://claude.ai/new?q=Read%20https%3A%2F%2Fgithub.com%2Fzankkas%2Fplim%2Fblob%2Fmain%2FSETUP.md%20and%20guide%20me%20through%20setting%20up%20a%20Plim%20workspace"><img src="https://img.shields.io/badge/Open%20in%20Claude-Start%20Setup-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Open in Claude" /></a>
+  <a href="https://github.com/zankkas/plim/releases/latest/download/plim-skills.zip"><img src="https://img.shields.io/badge/Download%20Skills-.zip%20(Claude%20Desktop)-52525B?style=for-the-badge" alt="Download Skills .zip" /></a>
+</p>
 
-**https://github.com/zankkas/plim/blob/main/SETUP.md** ([same file here](SETUP.md))
+*For Claude.ai / Claude Desktop: download `plim-skills.zip` and upload it under **Settings → Capabilities → Skills**. Or paste [**SETUP.md**](https://github.com/zankkas/plim/blob/main/SETUP.md) ([same file here](SETUP.md)) into any agent.*
 
-It clones the kit, runs the setup interview, and finishes by running the
-doctor. Nothing else to read first.
-
-Other easy ways to start:
-
-- **[Create your workspace from this template](https://github.com/zankkas/plim/generate)**
-  (or click **Use this template** on GitHub / run `gh repo create my-workspace --template zankkas/plim --clone`)
-  and tell your agent **"plim, setup workspace"**.
-
-## Agent Plugins
-
-Install Plim's skills directly into your existing agent setup:
+<details>
+<summary><strong>Or install via terminal (skills.sh, Claude Code, Codex, gh CLI)</strong></summary>
 
 - **Universal (`skills.sh` — Claude Code, Codex, Cursor, Antigravity, OpenCode, Copilot):**
   ```sh
@@ -90,12 +85,14 @@ Install Plim's skills directly into your existing agent setup:
   codex plugin marketplace add zankkas/plim
   codex plugin add plim@plim
   ```
-  Or inside Codex: `$skill-installer https://github.com/zankkas/plim/tree/main/skills`
-- **Cursor (`.cursor-plugin`):**
-  Open the setup prompt directly in Cursor: [https://cursor.com/link/prompt?text=Read%20https%3A%2F%2Fgithub.com%2Fzankkas%2Fplim%2Fblob%2Fmain%2FSETUP.md%20and%20run%20plim%2C%20setup%20workspace](https://cursor.com/link/prompt?text=Read%20https%3A%2F%2Fgithub.com%2Fzankkas%2Fplim%2Fblob%2Fmain%2FSETUP.md%20and%20run%20plim%2C%20setup%20workspace)
+- **GitHub CLI (template):**
+  ```sh
+  gh repo create my-workspace --template zankkas/plim --clone
+  ```
 
-Or clone the repo manually and say **"plim, setup workspace"**. Either way, the
-doctor decides whether the result is sound:
+</details>
+
+Either way, the doctor decides whether the result is sound:
 
 ```console
 $ python3 scripts/doctor.py

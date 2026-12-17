@@ -1,0 +1,14 @@
+{
+  "name": "plim",
+  "owner": {
+    "name": "zankkas"
+  },
+  "plugins": [
+    {
+      "name": "plim",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Governance for agent workspaces."
+    }
+  ]
+}
