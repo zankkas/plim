@@ -8,9 +8,15 @@ reader who wants to know why a rule exists before following it.
 | [Architecture](architecture.md) | What are the layers, and what does the agent load when? |
 | [Boot protocol](boot-protocol.md) | How does an agent get from a clone to a working session? |
 | [Design](design.md) | Who decides what: human, agent, judgment layer? |
-| [Decisions](../decisions/) | Why was each rule chosen? Four ADRs. |
+| [Decisions](../decisions/) | Why was each rule chosen? Five ADRs. |
 | [Patterns](../patterns/) | How do the recurring procedures work in practice? |
 | [Wiki schema](../wiki/SCHEMA.md) | What does durable reference knowledge look like? |
+
+Plim is the written layer. Its runner-agnostic companion,
+[capstan](https://github.com/zankkas/capstan) v2, is the machine-enforced layer:
+preflight checks, covert secret injection (SOPS or Bitwarden through `--exec`),
+dry-run-first GitHub board checks, and GitHub-native human `/approve` gates in a
+CLI, an Agent Skill, and a GitHub Action.
 
 ## Decisions
 
@@ -18,6 +24,7 @@ reader who wants to know why a rule exists before following it.
 - [ADR-0002](../decisions/ADR-0002-capture-at-the-moment-of-decision.md): capture at the moment of decision; the close audits.
 - [ADR-0003](../decisions/ADR-0003-evals-are-the-regression-gate.md): evals are the regression gate for skills.
 - [ADR-0004](../decisions/ADR-0004-gateway-is-shipped-and-onboarding-consumes-it.md): the gateway is shipped, and onboarding consumes it.
+- [ADR-0005](../decisions/ADR-0005-cross-family-verification-and-proof-over-promise.md): cross-family verification and proof over promise.
 
 ## Patterns
 
@@ -28,6 +35,7 @@ reader who wants to know why a rule exists before following it.
 - [Multi-intelligence review](../patterns/multi-intelligence-review.md): checkpoint sweeps and parallel panels, to close gaps the primary conversation cannot see.
 - [The agent definition stack](../patterns/agent-definition-stack.md): how the kit instantiates agents, from character to schedule.
 - [The clone ritual](../patterns/the-clone-ritual.md): gateway, pointer, and trigger phrase for clone-it-and-tell-your-agent repos.
+- [Thin orchestrator and worktrees](../patterns/thin-orchestrator-and-worktrees.md): session split between a thin orchestrator and a domain worker, plus worktree isolation for concurrent writers.
 
 ## Directives
 

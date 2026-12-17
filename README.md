@@ -132,6 +132,18 @@ doc, or URL (see [`wiki/STARTER.md`](wiki/STARTER.md)).
 - Not a memory system. Session notes record decisions, not conversation.
 - Not a product. It is a set of files that earn their keep by being read.
 
+## Pairs with capstan
+
+Plim is the written layer: rules, memory, and one source of truth.
+[capstan](https://github.com/zankkas/capstan) v2 is the runner-agnostic companion
+that makes the machine hold those rules for any agent runner: preflight checks,
+covert secret injection (SOPS or Bitwarden through `--exec`), dry-run-first
+GitHub board checks, and GitHub-native human `/approve` gates, shipped as a
+CLI, an Agent Skill, and a GitHub Action.
+
+Plim decides what an agent should keep. Capstan proves the machine held it.
+They install independently and share one rule: proof over promise.
+
 ## The manual
 
 The reasoning is one click away, starting at [docs/index.md](docs/index.md).
@@ -140,10 +152,11 @@ The reasoning is one click away, starting at [docs/index.md](docs/index.md).
   live status and static knowledge never merge · [ADR-0002](decisions/ADR-0002-capture-at-the-moment-of-decision.md)
   capture at the moment of decision · [ADR-0003](decisions/ADR-0003-evals-are-the-regression-gate.md)
   evals are the regression gate · [ADR-0004](decisions/ADR-0004-gateway-is-shipped-and-onboarding-consumes-it.md)
-  the gateway is shipped, and onboarding consumes it.
+  the gateway is shipped, and onboarding consumes it · [ADR-0005](decisions/ADR-0005-cross-family-verification-and-proof-over-promise.md)
+  cross-family verification and proof over promise.
 - **Patterns:** session-notes-protocol · two-truths-split · skill-anatomy ·
   github-as-the-workspace · multi-intelligence-review · agent-definition-stack ·
-  the-clone-ritual.
+  the-clone-ritual · thin-orchestrator-and-worktrees.
 
 ## License
 
