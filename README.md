@@ -72,6 +72,7 @@ Until it prints `no drift found`, do not trust the workspace.
 | `directives/` | five always-on rules: agent-execution-directive, no-documentation-garbage, skill-awareness-directive, spec-location-directive, environment-plumbing-directive |
 | `wiki/` | built-in reference wiki: schema, starter guide, and page templates |
 | `scripts/doctor.py` | the check above |
+| `scripts/pre-commit-worktree-guard.sh` | optional pre-commit guard against trunk commits in a shared checkout and accidental bulk deletions |
 | `tests/` | contract tests for the kit's own promises |
 
 ## Why believe it
@@ -87,6 +88,14 @@ The claims are checkable, and that is the whole design:
 - **`tests/` checks the kit's own contracts**: ADR format, wiki frontmatter, one
   H1 per template, every relative link resolves, every skill and ADR reachable
   from this file.
+- **The git guard is tested, not asserted.** `tests/test_precommit_guard.py`
+  proves the pre-commit hook blocks a trunk commit in a shared root checkout
+  while sibling worktrees exist, blocks clean merges when linked as
+  `pre-merge-commit`, blocks five or more staged deletions, and honours
+  `git commit --no-verify`, `git merge --no-verify`, and `ALLOW_BULK_DELETE=1`.
+- **CI runs what it preaches.** The contract workflow runs the doctor and the
+  contract tests, then dogfoods capstan v2 in `mode: scan` on every push to
+  `main` and every pull request.
 
 ## The one rule
 
@@ -142,7 +151,9 @@ GitHub board checks, and GitHub-native human `/approve` gates, shipped as a
 CLI, an Agent Skill, and a GitHub Action.
 
 Plim decides what an agent should keep. Capstan proves the machine held it.
-They install independently and share one rule: proof over promise.
+They install independently and share one rule: proof over promise. This
+repository dogfoods that pairing: the [contract workflow](.github/workflows/contract-tests.yml)
+runs capstan's `mode: scan` on every push to `main` and every pull request.
 
 ## The manual
 

@@ -16,7 +16,10 @@ Plim is the written layer. Its runner-agnostic companion,
 [capstan](https://github.com/zankkas/capstan) v2, is the machine-enforced layer:
 preflight checks, covert secret injection (SOPS or Bitwarden through `--exec`),
 dry-run-first GitHub board checks, and GitHub-native human `/approve` gates in a
-CLI, an Agent Skill, and a GitHub Action.
+CLI, an Agent Skill, and a GitHub Action. The
+[contract workflow](../.github/workflows/contract-tests.yml) dogfoods capstan's
+`mode: scan` on every push to `main` and every pull request, alongside the
+doctor and the contract tests.
 
 ## Decisions
 

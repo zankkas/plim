@@ -23,3 +23,7 @@ jobs:
         run: python3 scripts/doctor.py
       - name: run the contract tests
         run: python3 -m unittest discover -s tests -v
+      - name: dogfood capstan secret scan
+        uses: zankkas/capstan@v2
+        with:
+          mode: scan

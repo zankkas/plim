@@ -33,6 +33,27 @@ Several agents on several surfaces write at once. Sharing one checkout switches 
 - Before committing, confirm the branch. After pushing, confirm the remote ref moved with `git log --oneline -1 origin/<trunk>`. A push exit code is not evidence; the remote ref is.
 - Nothing may remain reachable from no remote ref.
 
+## Mechanical enforcement
+
+Prose rules only work while the agent remembers them. A branch collision or a careless `git rm` happens in one command, before any rule is re-read. The workspace therefore ships a generic pre-commit hook, [`scripts/pre-commit-worktree-guard.sh`](../scripts/pre-commit-worktree-guard.sh), that refuses two mistakes at commit time:
+
+- **Trunk commits in a shared root checkout.** When `git worktree list --porcelain` shows more than one worktree, a `git commit` on `main` or `master` from the shared root checkout is refused, and the message names the `.worktrees/<task>` remedy. Linked worktrees and single-checkout repos are unaffected.
+- **Bulk tracked-file deletions.** Five or more staged `D` entries in one commit are refused so an accidental cleanup cannot silently erase tracked files.
+
+Install the hook once in the root checkout; linked worktrees share the common hooks directory, so one hook covers all of them:
+
+```sh
+ln -sf "$(pwd)/scripts/pre-commit-worktree-guard.sh" .git/hooks/pre-commit
+```
+
+Clean merge commits invoke git's separate `pre-merge-commit` hook and are not intercepted by `pre-commit`. To guard those too, link the same script there as well:
+
+```sh
+ln -sf "$(pwd)/scripts/pre-commit-worktree-guard.sh" .git/hooks/pre-merge-commit
+```
+
+A refused merge stays in progress: conclude it with `git commit --no-verify` once the staged result is reviewed, or run `git merge --abort` and retry with `git merge --no-verify`. For a refused `git commit`, the human override is `git commit --no-verify`; a deliberate bulk deletion can pass with `ALLOW_BULK_DELETE=1`. The hook is local and mechanical, not a replacement for review or the contract tests: `.github/workflows/contract-tests.yml` runs the doctor, the contract tests, and the [capstan](https://github.com/zankkas/capstan) v2 secret scan on every push to `main` and every pull request.
+
 ## Tracks and chunks
 
 Work with more than one seam runs as a track: a lead decomposes, one builder per card in its own worktree, a separate QA that can reject, then the human gate. Single-seam work stays a chunk, because the ceremony costs more than it protects. Never let the agent that wrote a card grade it, and never let judgment be the only check (see [ADR-0005](../decisions/ADR-0005-cross-family-verification-and-proof-over-promise.md)).
