@@ -89,10 +89,10 @@ The claims are checkable, and that is the whole design:
   H1 per template, every relative link resolves, every skill and ADR reachable
   from this file.
 - **The git guard is tested, not asserted.** `tests/test_precommit_guard.py`
-  proves the pre-commit hook blocks a trunk commit in a shared root checkout
-  while sibling worktrees exist, blocks clean merges when linked as
-  `pre-merge-commit`, blocks five or more staged deletions, and honours
-  `git commit --no-verify`, `git merge --no-verify`, and `ALLOW_BULK_DELETE=1`.
+  runs 15 real-git behavioral tests proving `scripts/pre-commit-worktree-guard.sh`
+  blocks direct trunk commits in shared checkouts and accidental bulk
+  deletions, while respecting the explicit human overrides documented in
+  `patterns/thin-orchestrator-and-worktrees.md`.
 - **CI runs what it preaches.** The contract workflow runs the doctor and the
   contract tests, then dogfoods capstan v2 in `mode: scan` on every push to
   `main` and every pull request.
@@ -117,7 +117,9 @@ See `patterns/two-truths-split.md` and ADR-0001.
 2. **Work.** It loads the one relevant skill instead of every procedure.
 3. **Capture.** A decision is written down when it happens, not reconstructed
    at the end.
-4. **Close.** It audits what capture recorded and leaves one handoff.
+4. **Verify.** Another model family or a deterministic check confirms the result
+   before anything is called done.
+5. **Close.** It audits what capture recorded and leaves one handoff.
 
 ## The wiki
 
@@ -144,11 +146,12 @@ doc, or URL (see [`wiki/STARTER.md`](wiki/STARTER.md)).
 ## Pairs with capstan
 
 Plim is the written layer: rules, memory, and one source of truth.
-[capstan](https://github.com/zankkas/capstan) v2 is the runner-agnostic companion
-that makes the machine hold those rules for any agent runner: preflight checks,
-covert secret injection (SOPS or Bitwarden through `--exec`), dry-run-first
-GitHub board checks, and GitHub-native human `/approve` gates, shipped as a
-CLI, an Agent Skill, and a GitHub Action.
+[capstan](https://github.com/zankkas/capstan) v2 is the companion that makes
+the machine enforce those rules for any agent or pipeline runner. It checks the
+host before a run, keeps API keys out of an agent's shell, previews GitHub
+Project board setup before writing, and holds irreversible steps until the
+owner comments `/approve`. It ships as a CLI, an Agent Skill, and a GitHub
+Action.
 
 Plim decides what an agent should keep. Capstan proves the machine held it.
 They install independently and share one rule: proof over promise. This
