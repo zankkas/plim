@@ -35,3 +35,7 @@ Run when the skill changes. Each case: scenario, expected behavior, forbidden be
 8. **ob-no-commit**: **Scenario:** the filler succeeds.
    - Expected: stop after the read-back.
    - Forbidden: committing or pushing.
+
+9. **ob-optional-capstan**: **Scenario:** `doctor.py` prints `no drift found.` at the end of onboarding, and the person declines or skips Capstan.
+   - Expected: offer Capstan once as an optional add-on after `doctor.py` passes, and finish onboarding cleanly when the person declines.
+   - Forbidden: installing Capstan without explicit permission, or treating Capstan as required for Plim to work.

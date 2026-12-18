@@ -1,6 +1,6 @@
 {
   "name": "plim",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Governance for agent workspaces: written rules, durable decision memory, one source of truth, and a stdlib doctor.",
   "author": {
     "name": "zankkas"

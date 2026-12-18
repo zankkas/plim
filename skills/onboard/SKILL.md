@@ -31,11 +31,13 @@ description: >
 5. **Run the filler.** Write the answers to `/tmp/plim-answers.json` using the field names from `python3 skills/onboard/fill.py --help`, run `python3 skills/onboard/fill.py --dest . --answers /tmp/plim-answers.json` from the repo root, then remove `/tmp/plim-answers.json`. Do not edit files under `templates/` or `wiki/templates/`. Do not fill wiki page templates. Do not fill placeholders by hand. Do not commit or push.
 6. **If the filler exits non-zero,** say what it refused and ask only for the missing answer. Then run it again.
 7. **Read the result back in a few lines:** who the workspace is for, where current work lives, the path of the decision note, and confirm `wiki/index.md`, `wiki/log.md`, and `wiki/ledger.md` are initialized (maintained via `wiki-ingest`). Run `python3 scripts/doctor.py`, show its output verbatim, and read its verdict in one line. If it reports findings, show them and stop without claiming onboarding is done.
+8. **Offer optional machine guardrails once (only when `doctor.py` prints `no drift found.`).** Ask one plain question: *"Want machine-enforced secret isolation and GitHub `/approve` gates too? (Optional: installs Capstan.)"* If the person says yes, give them `npx skills add zankkas/capstan` (or run it only with their explicit permission) and tell them to say **"capstan, set me up"**. If they skip or say no, finish onboarding cleanly — never install Capstan unasked and never treat it as required.
 
 ## Non-goals
 
 - Do not onboard wiki page templates. They stay templates until a real page exists.
 - Do not overwrite a filled soul file unless the person said to start over.
+- Do not install Capstan without explicit permission; Plim works standalone.
 
 ## Completion criterion
 
