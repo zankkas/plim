@@ -13,7 +13,7 @@ Every session starts grounded, so nothing slips out of sight and you can focus o
   <a href="https://github.com/zankkas/plim/generate"><img src="https://img.shields.io/badge/Use%20this%20template-GitHub-238636?style=for-the-badge&logo=github" alt="Use this template" /></a>
   <a href="https://plim.zankkasz.com"><img src="https://img.shields.io/badge/Website-plim.zankkasz.com-1f6f78?style=for-the-badge" alt="plim.zankkasz.com" /></a>
   <a href="https://github.com/zankkas/plim/actions/workflows/contract-tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/zankkas/plim/contract-tests.yml?style=for-the-badge&label=Contract%20Tests" alt="Contract Tests" /></a>
-  <a href="https://skills.sh/zankkas/plim"><img src="https://skills.sh/b/zankkas/plim" alt="skills.sh" height="28" /></a>
+  <a href="https://skills.sh/zankkas/plim"><img src="https://img.shields.io/badge/skills.sh-6%20skills-111827?style=for-the-badge" alt="skills.sh: 6 skills" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52525B?style=for-the-badge" alt="License: MIT" /></a>
 </p>
 
