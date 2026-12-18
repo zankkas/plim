@@ -31,7 +31,9 @@ Every session starts grounded, so nothing slips out of sight and you can focus o
 
 ---
 
-Plim is a small set of plain markdown files extracted from a workspace that runs daily across multiple projects. Copy it, answer a few setup questions in your agent, and it adapts to your tools and habits.
+Plim is a small set of plain markdown files extracted from a workspace that runs daily across multiple projects. When you run several AI agents at once, the hard part stops being intelligence and becomes the sheer volume of information and daily decisions. Plim brings calm and balance back to your day: copy it, answer a few setup questions in your agent, and it adapts to your tools and habits.
+
+It is also opinionated on purpose. Its starter personality (`templates/SOUL.template.md`) ships with clear defaults (direct, calm, no sycophancy, clear boundaries between your judgment and the agent's work), and you can keep what fits or rewrite the rest in plain English.
 
 ## The problem
 
@@ -126,12 +128,12 @@ When it prints `no drift found.`, your workspace is ready to use.
 
 | What it gives you | Where it lives |
 |---|---|
-| Guided first-time setup (SOUL, PROFILE, compass, and boot adapter) | `AGENTS.md` and `templates/` |
+| Guided first-time setup with opinionated, plain-English starter defaults (SOUL, PROFILE, compass, and boot adapter) | `AGENTS.md` and `templates/` |
 | Six repeatable workflows (`onboard`, `capture-as-you-go`, `close-session`, `run-evals`, `workspace-hygiene`, `wiki-ingest`) | `skills/` |
 | Five always-on house rules (`agent-execution-directive`, `no-documentation-garbage`, `skill-awareness-directive`, `spec-location-directive`, `environment-plumbing-directive`) | `directives/` |
 | Built-in reference wiki (schema, starter guide, and page templates) | `wiki/` |
 | One-command health check | `scripts/doctor.py` |
-| Optional git safety guard against direct trunk commits and accidental bulk deletions | `scripts/pre-commit-worktree-guard.sh` |
+| Opt-in safety guard so parallel agents do not overwrite shared work or delete files by mistake | `scripts/pre-commit-worktree-guard.sh` |
 | Automated contract tests | `tests/` |
 
 ### The wiki
@@ -142,17 +144,18 @@ Onboarding initializes `wiki/index.md`, `wiki/log.md`, and `wiki/ledger.md` auto
 
 ## Fits the tools you already use
 
-- **Keep your task tracker.** Plim does not replace GitHub Issues, Linear, or Jira. It connects your agent to the tracker you already trust so you start the morning knowing nothing slipped out of sight.
+- **Keep your task tracker.** Plim was built by a non-developer who uses GitHub as a calm command center for knowledge work, not just software. Adapting developer tools to everyday thinking is part of working well with AI. Plim connects your agent to GitHub Issues, Linear, Jira, or whatever tracker you already trust so you start the morning knowing nothing slipped out of sight.
+- **Opinionated defaults, easy to change.** Plim does not drop you into a blank file. Its starter rules give your agent a calm, direct voice with clear boundaries from day one, and every line is plain text you can edit.
 - **Keep your files simple.** Everything lives in plain markdown you can read, edit, and version in git, not inside a closed app or heavy framework.
 - **Record decisions, not chat logs.** Session notes capture what was decided and why, keeping context light instead of turning into a transcript dump.
 - **Stay tidy in five minutes a week.** Workspaces drift when nobody looks. Run `workspace-hygiene` once a week to keep rules sharp.
 
 ## Built to stay honest
 
-- **Drift gets caught automatically.** `scripts/doctor.py` checks five concrete failure modes (skill structure, context size, skill tests, broken links, and accidental status copies) and fails fast if anything slips.
+- **Drift gets caught automatically.** `scripts/doctor.py` handles the mechanical checks before you start work (missing rules, oversized prompts, untested workflows, broken links, and accidental status copies) and fails fast if anything slips.
 - **Every workflow is tested before changes ship.** Each of the six skills ships with pass/fail scenarios, so an edit cannot silently break a habit (`ADR-0003`).
 - **The kit checks its own promises.** The automated test suite in `tests/` verifies every link, template, wiki header, skill, and architecture note on every commit and pull request.
-- **A real git safety net, not a suggestion.** `scripts/pre-commit-worktree-guard.sh` is backed by 15 real-git tests (`tests/test_precommit_guard.py`) proving it stops direct commits to `main` in shared folders and blocks accidental bulk deletions while respecting documented human overrides.
+- **Parallel agents cannot quietly overwrite each other.** An opt-in safety guard stops agents from saving changes on top of each other in a shared folder or deleting files by mistake, while still letting you override it when you mean to. It is backed by 15 automated git tests (`scripts/pre-commit-worktree-guard.sh`, `tests/test_precommit_guard.py`).
 
 ## Pairs with Capstan
 
