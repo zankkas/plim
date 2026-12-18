@@ -11,6 +11,7 @@ Every session starts grounded, so nothing slips out of sight and you can focus o
 
 <p>
   <a href="https://github.com/zankkas/plim/generate"><img src="https://img.shields.io/badge/Use%20this%20template-GitHub-238636?style=for-the-badge&logo=github" alt="Use this template" /></a>
+  <a href="https://plim.zankkasz.com"><img src="https://img.shields.io/badge/Website-plim.zankkasz.com-1f6f78?style=for-the-badge" alt="plim.zankkasz.com" /></a>
   <a href="https://github.com/zankkas/plim/actions/workflows/contract-tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/zankkas/plim/contract-tests.yml?style=for-the-badge&label=Contract%20Tests" alt="Contract Tests" /></a>
   <a href="https://skills.sh/zankkas/plim"><img src="https://skills.sh/b/zankkas/plim" alt="skills.sh" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52525B?style=for-the-badge" alt="License: MIT" /></a>
@@ -25,7 +26,7 @@ Every session starts grounded, so nothing slips out of sight and you can focus o
 
 <br /><br />
 
-[The problem](#the-problem) · [How a session works](#how-a-session-works) · [The one rule](#the-one-rule) · [Start](#start) · [What is inside](#what-is-inside) · [Built to stay honest](#built-to-stay-honest) · [Capstan](https://github.com/zankkas/capstan)
+[Website](https://plim.zankkasz.com) · [The problem](#the-problem) · [How a session works](#how-a-session-works) · [The one rule](#the-one-rule) · [Start](#start) · [What is inside](#what-is-inside) · [Built to stay honest](#built-to-stay-honest) · [Capstan](https://github.com/zankkas/capstan)
 
 </div>
 
@@ -78,6 +79,7 @@ Want the full design note? See [two-truths-split](patterns/two-truths-split.md) 
 
 <p>
   <a href="https://github.com/zankkas/plim/generate"><img src="https://img.shields.io/badge/Use%20this%20template-GitHub-238636?style=for-the-badge&logo=github" alt="Use this template" /></a>
+  <a href="https://plim.zankkasz.com"><img src="https://img.shields.io/badge/Website-plim.zankkasz.com-1f6f78?style=for-the-badge" alt="plim.zankkasz.com" /></a>
   <a href="https://cursor.com/link/prompt?text=Read%20https%3A%2F%2Fgithub.com%2Fzankkas%2Fplim%2Fblob%2Fmain%2FSETUP.md%20and%20run%20plim%2C%20setup%20workspace"><img src="https://img.shields.io/badge/Open%20in%20Cursor-2--Click%20Setup-18181B?style=for-the-badge&logo=cursor&logoColor=white" alt="Open in Cursor" /></a>
   <a href="https://claude.ai/new?q=Read%20https%3A%2F%2Fgithub.com%2Fzankkas%2Fplim%2Fblob%2Fmain%2FSETUP.md%20and%20guide%20me%20through%20setting%20up%20a%20Plim%20workspace"><img src="https://img.shields.io/badge/Open%20in%20Claude-Start%20Setup-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Open in Claude" /></a>
   <a href="https://github.com/zankkas/plim/releases/latest/download/plim-skills.zip"><img src="https://img.shields.io/badge/Download%20Skills-.zip%20(Claude%20Desktop)-52525B?style=for-the-badge" alt="Download Skills .zip" /></a>
