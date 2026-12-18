@@ -4,10 +4,10 @@
 
 # plim
 
-**Written rules. Live tracker. One source of truth.**
+**Stop re-explaining your work to your AI every morning.**
 
-Governance for agent workspaces.
-No status mirrors. No forgotten decisions. Verified by a doctor.
+Plim gives your AI workspace written rules, lasting decision memory, and one live view of what matters today.
+Every session starts grounded, so nothing slips out of sight and you can focus on real work.
 
 <p>
   <a href="https://github.com/zankkas/plim/generate"><img src="https://img.shields.io/badge/Use%20this%20template-GitHub-238636?style=for-the-badge&logo=github" alt="Use this template" /></a>
@@ -16,46 +16,61 @@ No status mirrors. No forgotten decisions. Verified by a doctor.
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52525B?style=for-the-badge" alt="License: MIT" /></a>
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/doctor-stdlib%20only-0F766E?style=flat-square" alt="stdlib doctor" />
-  <img src="https://img.shields.io/badge/skills-6%20eval--gated-0F766E?style=flat-square" alt="6 eval-gated skills" />
-  <img src="https://img.shields.io/badge/ADRs-5-0F766E?style=flat-square" alt="5 ADRs" />
-  <img src="https://img.shields.io/badge/agents-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20any-27272A?style=flat-square" alt="Works with any agent" />
-</p>
-
 <br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/plim-hero-dark.png" />
-  <img src="assets/plim-hero-light.png" alt="Plim governance model: Live Tracker never merges with Written Memory, 5-step session loop, and stdlib doctor" width="100%" />
+  <img src="assets/plim-hero-light.png" alt="Plim workspace kit: live tracker for active work, workspace files for written rules and decisions, 5-step session loop, and one-command health check" width="100%" />
 </picture>
 
 <br /><br />
 
-[Start](#start) · [Agent Plugins](#agent-plugins) · [What you get](#what-you-get) · [Why believe it](#why-believe-it) · [The one rule](#the-one-rule) · [Wiki](#the-wiki) · [Capstan](https://github.com/zankkas/capstan)
+[The problem](#the-problem) · [How a session works](#how-a-session-works) · [The one rule](#the-one-rule) · [Start](#start) · [What is inside](#what-is-inside) · [Built to stay honest](#built-to-stay-honest) · [Capstan](https://github.com/zankkas/capstan)
 
 </div>
 
 ---
 
-Plim is a small kit of files that gives an AI agent written rules, memory, and
-one source of truth for status, so sessions start with shared habits instead of
-improvised ones. It was extracted from a workspace that has run daily across
-several projects. The artifacts are generic: copy them, fill the placeholders,
-and adapt them to your agent and your projects.
+Plim is a small set of plain markdown files extracted from a workspace that runs daily across multiple projects. Copy it, answer a few setup questions in your agent, and it adapts to your tools and habits.
 
 ## The problem
 
-An agent with no governance layer fails in the same six ways:
+An agent with no structure fails in the same six ways:
 
-- It reconstructs current status from memory and gets it wrong.
-- It copies status into static files, which then contradict the live source.
-- It creates a new document instead of updating the existing one.
-- It forgets decisions between sessions because nothing recorded them.
-- It loads every procedure into context instead of the relevant ones.
-- It applies its own judgment where the workspace named an authority.
+- It guesses what is active today from memory and gets it wrong.
+- It copies your to-do list into a markdown file that goes stale within days.
+- It creates a brand-new document instead of updating the one you already have.
+- It forgets yesterday's decisions because nothing wrote them down.
+- It loads every instruction at once, crowding out the task in front of it.
+- It improvises its own answer instead of following the rules you already set.
 
 None of these are model problems. They are missing-structure problems.
+
+## How a session works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/plim-session-dark.png" />
+  <img src="assets/plim-session-light.png" alt="Five calm steps from open chat to tomorrow: Boot, Work, Capture, Verify, Close" width="100%" />
+</picture>
+
+<br /><br />
+
+1. **Boot.** The agent reads your rules and checks your live tracker once, so you start with today's real picture.
+2. **Work.** It loads only the one workflow needed right now, keeping context lean and focused.
+3. **Capture.** Decisions are written down the moment they land, never reconstructed from memory at the end.
+4. **Verify.** A real check or a second model pass confirms the result before anything is called done.
+5. **Close.** It audits what was recorded and leaves one clean handoff for tomorrow.
+
+## The one rule
+
+Never let an AI keep a to-do list inside a static markdown file. Within days it disagrees with your real task board, and your agent starts briefing you from stale guesses.
+
+Plim keeps two things strictly apart:
+
+- **Your live tracker** (GitHub Issues, Linear, Jira, or whatever you already use) owns what is active right now. If the tracker is unreachable, the agent reports state as **unverified** instead of guessing.
+- **Your workspace files** own rules, context, reference knowledge, and past decisions. A chat thread does not count as a record because the next session cannot read it.
+
+Want the full design note? See [two-truths-split](patterns/two-truths-split.md) and [ADR-0001](decisions/ADR-0001-live-status-and-static-knowledge-never-merge.md).
 
 ## Start
 
@@ -71,7 +86,7 @@ None of these are model problems. They are missing-structure problems.
 <details>
 <summary><strong>Or install via terminal (skills.sh, Claude Code, Codex, gh CLI)</strong></summary>
 
-- **Universal (`skills.sh` — Claude Code, Codex, Cursor, Antigravity, OpenCode, Copilot):**
+- **Universal (`skills.sh`: Claude Code, Codex, Cursor, Antigravity, OpenCode, Copilot):**
   ```sh
   npx skills add zankkas/plim
   ```
@@ -92,7 +107,7 @@ None of these are model problems. They are missing-structure problems.
 
 </details>
 
-Either way, the doctor decides whether the result is sound:
+Once setup finishes, run Plim's built-in health check. One command scans your skills, links, and files to confirm everything is wired cleanly before your first real session:
 
 ```console
 $ python3 scripts/doctor.py
@@ -105,118 +120,53 @@ $ python3 scripts/doctor.py
 no drift found.
 ```
 
-Until it prints `no drift found`, do not trust the workspace.
+When it prints `no drift found.`, your workspace is ready to use.
 
-## What you get
+## What is inside
 
-| Piece | What it is |
+| What it gives you | Where it lives |
 |---|---|
-| `AGENTS.md` | the gateway a fresh clone boots into; onboarding replaces it with your adapter |
-| `templates/` | SOUL, PROFILE, compass and boot adapter, with placeholders |
-| `skills/` | six procedures: `onboard`, `capture-as-you-go`, `close-session`, `run-evals`, `workspace-hygiene`, `wiki-ingest` |
-| `directives/` | five always-on rules: agent-execution-directive, no-documentation-garbage, skill-awareness-directive, spec-location-directive, environment-plumbing-directive |
-| `wiki/` | built-in reference wiki: schema, starter guide, and page templates |
-| `scripts/doctor.py` | the check above |
-| `scripts/pre-commit-worktree-guard.sh` | optional pre-commit guard against trunk commits in a shared checkout and accidental bulk deletions |
-| `tests/` | contract tests for the kit's own promises |
+| Guided first-time setup (SOUL, PROFILE, compass, and boot adapter) | `AGENTS.md` and `templates/` |
+| Six repeatable workflows (`onboard`, `capture-as-you-go`, `close-session`, `run-evals`, `workspace-hygiene`, `wiki-ingest`) | `skills/` |
+| Five always-on house rules (`agent-execution-directive`, `no-documentation-garbage`, `skill-awareness-directive`, `spec-location-directive`, `environment-plumbing-directive`) | `directives/` |
+| Built-in reference wiki (schema, starter guide, and page templates) | `wiki/` |
+| One-command health check | `scripts/doctor.py` |
+| Optional git safety guard against direct trunk commits and accidental bulk deletions | `scripts/pre-commit-worktree-guard.sh` |
+| Automated contract tests | `tests/` |
 
-## Why believe it
+### The wiki
 
-The claims are checkable, and that is the whole design:
+Plim ships a built-in reference wiki in [`wiki/`](wiki/SCHEMA.md), adapted from Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern. Instead of re-reading long documents or URLs in every session, the agent compiles each source once into short entity and concept pages (`wiki/entities/`, `wiki/concepts/`), tracks contradictions in `wiki/ledger.md`, and logs every change in `wiki/log.md`.
 
-- **The doctor checks five things** (skill shape, description budget, eval
-  cases, relative links, and status mirrors) and exits non-zero on drift.
-  It does not check ADRs, session notes, the wiki, or your judgment; it checks
-  the layer it was written for.
-- **Evals gate every skill.** A skill edit without a recorded eval pass does not
-  ship (ADR-0003).
-- **`tests/` checks the kit's own contracts**: ADR format, wiki frontmatter, one
-  H1 per template, every relative link resolves, every skill and ADR reachable
-  from this file.
-- **The git guard is tested, not asserted.** `tests/test_precommit_guard.py`
-  runs 15 real-git behavioral tests proving `scripts/pre-commit-worktree-guard.sh`
-  blocks direct trunk commits in shared checkouts and accidental bulk
-  deletions, while respecting the explicit human overrides documented in
-  `patterns/thin-orchestrator-and-worktrees.md`.
-- **CI runs what it preaches.** The contract workflow runs the doctor and the
-  contract tests, then dogfoods capstan v2 in `mode: scan` on every push to
-  `main` and every pull request.
+Onboarding initializes `wiki/index.md`, `wiki/log.md`, and `wiki/ledger.md` automatically. Use `wiki-ingest` whenever you want the agent to ingest a topic, doc, or URL (see [`wiki/STARTER.md`](wiki/STARTER.md)).
 
-## The one rule
+## Fits the tools you already use
 
-Live status and written knowledge never merge. The tracker (issues, board,
-whatever live system you use) owns what is active now. The files own
-orientation, knowledge, and decisions. When the tracker is unreachable, report
-state as **unverified**, and never reconstruct it from memory or a local copy. A
-static copy of status becomes a second, lying authority within days.
+- **Keep your task tracker.** Plim does not replace GitHub Issues, Linear, or Jira. It connects your agent to the tracker you already trust so you start the morning knowing nothing slipped out of sight.
+- **Keep your files simple.** Everything lives in plain markdown you can read, edit, and version in git, not inside a closed app or heavy framework.
+- **Record decisions, not chat logs.** Session notes capture what was decided and why, keeping context light instead of turning into a transcript dump.
+- **Stay tidy in five minutes a week.** Workspaces drift when nobody looks. Run `workspace-hygiene` once a week to keep rules sharp.
 
-A conversation is not the record either. A decision that exists only in a chat
-thread is lost, because the next session cannot read it.
+## Built to stay honest
 
-See `patterns/two-truths-split.md` and ADR-0001.
+- **Drift gets caught automatically.** `scripts/doctor.py` checks five concrete failure modes (skill structure, context size, skill tests, broken links, and accidental status copies) and fails fast if anything slips.
+- **Every workflow is tested before changes ship.** Each of the six skills ships with pass/fail scenarios, so an edit cannot silently break a habit (`ADR-0003`).
+- **The kit checks its own promises.** The automated test suite in `tests/` verifies every link, template, wiki header, skill, and architecture note on every commit and pull request.
+- **A real git safety net, not a suggestion.** `scripts/pre-commit-worktree-guard.sh` is backed by 15 real-git tests (`tests/test_precommit_guard.py`) proving it stops direct commits to `main` in shared folders and blocks accidental bulk deletions while respecting documented human overrides.
 
-## A session
+## Pairs with Capstan
 
-1. **Boot.** The agent reads the adapter, identity, profile, and compass, then
-   fetches live status once and reuses it.
-2. **Work.** It loads the one relevant skill instead of every procedure.
-3. **Capture.** A decision is written down when it happens, not reconstructed
-   at the end.
-4. **Verify.** Another model family or a deterministic check confirms the result
-   before anything is called done.
-5. **Close.** It audits what capture recorded and leaves one handoff.
+Plim sets the written house rules: what an agent should read, remember, and check. [Capstan](https://github.com/zankkas/capstan) enforces those rules at the machine level: checking the environment before a run, keeping API keys out of the agent's shell, previewing board changes before writing, and pausing irreversible actions until you reply `/approve`.
 
-## The wiki
+They work independently or together. Every update to this repository runs Capstan automatically in [the contract workflow](.github/workflows/contract-tests.yml) to verify the repo stays clean.
 
-Plim ships a built-in reference wiki in [`wiki/`](wiki/SCHEMA.md), adapted from
-Andrej Karpathy's
-[LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
-pattern. Instead of re-reading long documents or URLs in every session, the
-agent compiles each source once into short entity and concept pages
-(`wiki/entities/`, `wiki/concepts/`), tracks contradictions in `wiki/ledger.md`,
-and logs every change in `wiki/log.md`.
+## Go deeper
 
-Onboarding initializes `wiki/index.md`, `wiki/log.md`, and `wiki/ledger.md`
-automatically; use `wiki-ingest` whenever you want the agent to ingest a topic,
-doc, or URL (see [`wiki/STARTER.md`](wiki/STARTER.md)).
+Start at [docs/index.md](docs/index.md) for the full map.
 
-## What it is not
-
-- Not a framework you install and forget. It decays without hygiene; run the
-  workspace-hygiene skill weekly.
-- Not a task manager. Status lives in your tracker.
-- Not a memory system. Session notes record decisions, not conversation.
-- Not a product. It is a set of files that earn their keep by being read.
-
-## Pairs with capstan
-
-Plim is the written layer: rules, memory, and one source of truth.
-[capstan](https://github.com/zankkas/capstan) v2 is the companion that makes
-the machine enforce those rules for any agent or pipeline runner. It checks the
-host before a run, keeps API keys out of an agent's shell, previews GitHub
-Project board setup before writing, and holds irreversible steps until the
-owner comments `/approve`. It ships as a CLI, an Agent Skill, and a GitHub
-Action.
-
-Plim decides what an agent should keep. Capstan proves the machine held it.
-They install independently and share one rule: proof over promise. This
-repository dogfoods that pairing: the [contract workflow](.github/workflows/contract-tests.yml)
-runs capstan's `mode: scan` on every push to `main` and every pull request.
-
-## The manual
-
-The reasoning is one click away, starting at [docs/index.md](docs/index.md).
-
-- **ADRs:** [ADR-0001](decisions/ADR-0001-live-status-and-static-knowledge-never-merge.md)
-  live status and static knowledge never merge · [ADR-0002](decisions/ADR-0002-capture-at-the-moment-of-decision.md)
-  capture at the moment of decision · [ADR-0003](decisions/ADR-0003-evals-are-the-regression-gate.md)
-  evals are the regression gate · [ADR-0004](decisions/ADR-0004-gateway-is-shipped-and-onboarding-consumes-it.md)
-  the gateway is shipped, and onboarding consumes it · [ADR-0005](decisions/ADR-0005-cross-family-verification-and-proof-over-promise.md)
-  cross-family verification and proof over promise.
-- **Patterns:** session-notes-protocol · two-truths-split · skill-anatomy ·
-  github-as-the-workspace · multi-intelligence-review · agent-definition-stack ·
-  the-clone-ritual · thin-orchestrator-and-worktrees.
+- **Architecture decisions (ADRs):** [ADR-0001](decisions/ADR-0001-live-status-and-static-knowledge-never-merge.md) live status and static knowledge never merge · [ADR-0002](decisions/ADR-0002-capture-at-the-moment-of-decision.md) capture at the moment of decision · [ADR-0003](decisions/ADR-0003-evals-are-the-regression-gate.md) evals are the regression gate · [ADR-0004](decisions/ADR-0004-gateway-is-shipped-and-onboarding-consumes-it.md) the gateway is shipped, and onboarding consumes it · [ADR-0005](decisions/ADR-0005-cross-family-verification-and-proof-over-promise.md) cross-family verification and proof over promise.
+- **Patterns:** [agent-definition-stack](patterns/agent-definition-stack.md) · [github-as-the-workspace](patterns/github-as-the-workspace.md) · [multi-intelligence-review](patterns/multi-intelligence-review.md) · [session-notes-protocol](patterns/session-notes-protocol.md) · [skill-anatomy](patterns/skill-anatomy.md) · [the-clone-ritual](patterns/the-clone-ritual.md) · [thin-orchestrator-and-worktrees](patterns/thin-orchestrator-and-worktrees.md) · [two-truths-split](patterns/two-truths-split.md).
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).

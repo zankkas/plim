@@ -95,6 +95,23 @@ class LinkContract(unittest.TestCase):
                     broken.append(f"{p.relative_to(ROOT)} -> {target}")
         self.assertEqual(broken, [], "broken links: " + "; ".join(broken))
 
+    def test_readme_anchor_links_resolve(self):
+        readme = read(ROOT / "README.md")
+        slugs = set()
+        counts: dict[str, int] = {}
+        for line in readme.splitlines():
+            m = re.match(r"^#{1,6}\s+(.+?)\s*$", line)
+            if not m:
+                continue
+            raw = m.group(1).strip().lower()
+            slug = re.sub(r"[^\w\s-]", "", raw).replace(" ", "-")
+            n = counts.get(slug, 0)
+            counts[slug] = n + 1
+            slugs.add(slug if n == 0 else f"{slug}-{n}")
+        anchors = re.findall(r"\]\(#([^)]+)\)", readme)
+        missing = [a for a in anchors if a not in slugs]
+        self.assertEqual(missing, [], "broken README anchor links: " + ", ".join(missing))
+
 
 class HeadingContract(unittest.TestCase):
     def test_templates_have_one_h1(self):
@@ -148,6 +165,8 @@ class DistributionAndAssets(unittest.TestCase):
             "assets/plim-mark.svg",
             "assets/plim-hero-light.png",
             "assets/plim-hero-dark.png",
+            "assets/plim-session-light.png",
+            "assets/plim-session-dark.png",
         ):
             self.assertTrue((ROOT / asset).is_file(), asset)
 
