@@ -133,7 +133,7 @@ When it prints `no drift found.`, your workspace is ready to use.
 | Five always-on house rules (`agent-execution-directive`, `no-documentation-garbage`, `skill-awareness-directive`, `spec-location-directive`, `environment-plumbing-directive`) | `directives/` |
 | Built-in reference wiki (schema, starter guide, and page templates) | `wiki/` |
 | One-command health check | `scripts/doctor.py` |
-| Opt-in safety guard so parallel agents do not overwrite shared work or delete files by mistake | `scripts/pre-commit-worktree-guard.sh` |
+| Git safety guard so multiple agents in one workspace do not overwrite shared work or delete files by mistake | `scripts/pre-commit-worktree-guard.sh` |
 | Automated contract tests | `tests/` |
 
 ### The wiki
@@ -148,14 +148,14 @@ Onboarding initializes `wiki/index.md`, `wiki/log.md`, and `wiki/ledger.md` auto
 - **Opinionated defaults, easy to change.** Plim does not drop you into a blank file. Its starter rules give your agent a calm, direct voice with clear boundaries from day one, and every line is plain text you can edit.
 - **Keep your files simple.** Everything lives in plain markdown you can read, edit, and version in git, not inside a closed app or heavy framework.
 - **Record decisions, not chat logs.** Session notes capture what was decided and why, keeping context light instead of turning into a transcript dump.
-- **Stay tidy in five minutes a week.** Workspaces drift when nobody looks. Run `workspace-hygiene` once a week to keep rules sharp.
+- **Stay tidy without relying on memory.** Workspaces drift when nobody looks. Run `workspace-hygiene` once a week, or put it on a weekly schedule if you run an always-on agent, so your rules stay sharp automatically.
 
 ## Built to stay honest
 
 - **Drift gets caught automatically.** `scripts/doctor.py` handles the mechanical checks before you start work (missing rules, oversized prompts, untested workflows, broken links, and accidental status copies) and fails fast if anything slips.
 - **Every workflow is tested before changes ship.** Each of the six skills ships with pass/fail scenarios, so an edit cannot silently break a habit (`ADR-0003`).
 - **The kit checks its own promises.** The automated test suite in `tests/` verifies every link, template, wiki header, skill, and architecture note on every commit and pull request.
-- **Parallel agents cannot quietly overwrite each other.** An opt-in safety guard stops agents from saving changes on top of each other in a shared folder or deleting files by mistake, while still letting you override it when you mean to. It is backed by 15 automated git tests (`scripts/pre-commit-worktree-guard.sh`, `tests/test_precommit_guard.py`).
+- **Parallel agents cannot quietly overwrite each other.** Even one person running multiple agents in a single workspace needs a guardrail. A git safety guard stops agents from saving changes on top of each other in a shared folder or deleting files by mistake, while still letting you override it when you mean to (enable in one command via [thin-orchestrator-and-worktrees](patterns/thin-orchestrator-and-worktrees.md); backed by 15 automated git tests in `tests/test_precommit_guard.py`).
 
 ## Pairs with Capstan
 
